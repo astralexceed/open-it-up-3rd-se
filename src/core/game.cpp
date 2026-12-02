@@ -586,8 +586,13 @@ void Machine::game_step(Gl2D& gl) {
   if (!flash) {
     draw_bga(gl, screen_, song_time_ / 4);
   } else {
-    // An item given: the screen goes white instead of the BGA.
-    gl.color(1, 1, 1, 1);
+    // An item given: the screen flashes instead of the BGA, without texture: red on the odd
+    // thirds of the frame count, yellow on the even ones.
+    if ((game_frame_ / 3) % 2 != 0) {
+      gl.color(1, 0, 0, 1);
+    } else {
+      gl.color(1, 1, 0, 1);
+    }
     gl.fill(white_.id, 0, 0, 640, 480);
   }
   if ((players_ & 0x20) == 0) {
