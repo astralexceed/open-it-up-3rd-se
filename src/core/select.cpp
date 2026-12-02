@@ -28,9 +28,12 @@ constexpr int kModeButtonDownLeft1 = 840, kModeButtonDownLeft2 = 960;
 constexpr int kP1In = 1380, kP1InChosen = 1440, kP1Credit = 1500, kP1Insert = 1560;
 constexpr int kP2In = 1740, kP2InChosen = 1800, kP2Credit = 1860, kP2Insert = 1920;
 constexpr int kStageSplash[4] = {2520, 2520, 2640, 2760};               // Of 83.dat
-// Port: what the loading of phase 4 lasted on a cabinet, by the author's measure: TRY NEXT
-// STAGE about 3 s; the mode's logo about 2 s in all, 0.5 s of it phase 3's animation.
+// Port: what the loading of phase 4 lasted on a cabinet, by the author's measure: the mode's
+// logo about 2 s in all, 0.5 s of it phase 3's animation. The pictures from the 2nd stage on
+// (TRY NEXT STAGE and the like) are held 4 s, the author's choice: the original shows them
+// while it reads 99.dat and 90.dat from the CD.
 constexpr int kHoldModeLogo = 90;
+constexpr int kHoldStagePicture = 240;
 // The third couple stage and on: four rows of entries + 43.
 constexpr int kCoupleRows[4][4] = {{1, 2, 4, 6}, {2, 3, 6, 7}, {1, 3, 4, 6}, {2, 4, 6, 8}};
 
@@ -348,7 +351,7 @@ void Machine::select_songs_load(Gl2D& gl) {
   // while the cards' BGAs load.
   if (load_hold_ < 0) {
     host_.stop_track();
-    load_hold_ = kHoldModeLogo;
+    load_hold_ = stage_ == 0 ? kHoldModeLogo : kHoldStagePicture;
     // SE: "C%d" with the stage from the 2nd on (TRY NEXT STAGE and the like).
     show_picture(stage_ == 0 ? std::string(kModeTitle[select_mode_ % 7]) : "c" + std::to_string(stage_));
   }
@@ -647,7 +650,7 @@ void Machine::select_event_load(Gl2D& gl) {
   // BGAs load; then the mode's list, from its first pair.
   if (load_hold_ < 0) {
     host_.stop_track();
-    load_hold_ = kHoldModeLogo;
+    load_hold_ = stage_ == 0 ? kHoldModeLogo : kHoldStagePicture;
     // SE: "C%d" with the stage from the 2nd on (TRY NEXT STAGE and the like).
     show_picture(stage_ == 0 ? std::string(kModeTitle[select_mode_ % 7]) : "c" + std::to_string(stage_));
   }
