@@ -247,7 +247,7 @@ void Machine::draw_countdown(Gl2D& gl, int t, int seconds) {
     const float v0 = static_cast<float>(cell / 8) * 0.15625f + 0.6875f;
     const float u1 = u0 + 0.125f, v1 = v0 + 0.15625f;
     const auto fx = static_cast<float>(x);
-    gl.quad(ui_.font.id, {fx, 0x1af + 40, u0, v0}, {fx, 0x1af, u0, v1}, {fx + 32, 0x1af, u1, v1},
+    gl.tile(ui_.font.id, ui_.font.width, ui_.font.height, {fx, 0x1af + 40, u0, v0}, {fx, 0x1af, u0, v1}, {fx + 32, 0x1af, u1, v1},
             {fx + 32, 0x1af + 40, u1, v0});
     value /= 10;
     x -= 0x1c;
